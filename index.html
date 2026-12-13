@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b18"><meta name="description" content="JARVIS personal AI voice assistant">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>JARVIS AI</title>
+</head>
+<body>
+<div class="app-shell">
+<header><div class="brand"><span class="brand-mark">J</span><div><b>J.A.R.V.I.S</b><small>PERSONAL AI SYSTEM</small></div></div><button id="settingsBtn" class="icon-btn" aria-label="Settings">⚙</button></header>
+<main>
+<section class="hero">
+<div class="status"><i id="statusDot"></i><span id="statusText">SYSTEM ONLINE</span></div>
+<div class="reactor" id="reactor"><div class="ring ring-a"></div><div class="ring ring-b"></div><div class="ring ring-c"></div><div class="core"><span>J</span></div></div>
+<h1 id="greeting">Good day, Boss.</h1><p id="subGreeting">Your personal assistant is ready.</p>
+<button id="micBtn" class="mic-btn"><span>🎙</span> <b>Tap to speak</b></button>
+<p class="hint">Say <b>“Hey Jarvis”</b> while listening is enabled</p>
+</section>
+<section class="chat-card"><div class="section-head"><h2>Conversation</h2><button id="clearBtn" class="text-btn">Clear</button></div><div id="chat" class="chat"><div class="empty">Your conversation will appear here.</div></div>
+<form id="chatForm"><input id="messageInput" autocomplete="off" placeholder="Ask JARVIS anything…" aria-label="Message"><button type="submit" aria-label="Send">➤</button></form>
+<div class="chat-actions"><button id="listenBtn" class="small-btn">▶ Enable wake phrase</button><button id="stopBtn" class="small-btn">■ Stop voice</button></div>
+</section>
+<section class="quick"><h2>Quick access</h2><div class="app-grid">
+<button data-app="whatsapp"><span>🟢</span>WhatsApp</button><button data-app="instagram"><span>📸</span>Instagram</button><button data-app="youtube"><span>▶️</span>YouTube</button><button data-app="google"><span>🔎</span>Google</button><button data-app="maps"><span>📍</span>Maps</button><button data-app="camera"><span>📷</span>Camera</button><button data-app="phone"><span>📞</span>Phone</button><button data-app="sms"><span>💬</span>Messages</button><button data-app="contacts"><span>👤</span>Contacts</button><button data-app="settings"><span>⚙️</span>Settings</button>
+</div></section>
+<section class="location-card"><div><h2>Location</h2><p id="locationText">Location sharing is off.</p></div><button id="locationBtn" class="outline-btn">Find me</button></section>
+</main>
+<footer>JARVIS • Built for your device <span id="installHint"></span></footer>
+</div>
+<dialog id="settingsDialog"><form method="dialog" class="dialog-inner"><div class="section-head"><h2>JARVIS settings</h2><button class="icon-btn">✕</button></div>
+<label>Response language<select id="language"><option value="te-IN">Telugu</option><option value="en-IN">English (India)</option></select></label>
+<label>Voice<select id="voiceGender"><option value="default">System default</option><option value="female">Prefer female voice</option><option value="male">Prefer male voice</option></select></label>
+<label class="toggle"><input type="checkbox" id="speakToggle" checked> Speak answers aloud</label>
+<label class="toggle"><input type="checkbox" id="wakeToggle"> Keep wake phrase listening while app is open</label>
+<p class="notice">Voice recognition depends on browser support and may send audio to the browser's speech service. This web app does not perform secure voiceprint identification.</p>
+<button id="saveSettings" class="primary" value="save">Save settings</button></form></dialog>
+<dialog id="confirmDialog"><form method="dialog" class="dialog-inner"><h2>Confirm action</h2><p id="confirmText">Continue?</p><div class="button-row"><button value="cancel" class="outline-btn">Cancel</button><button id="confirmYes" value="yes" class="primary">Confirm</button></div></form></dialog>
+<script src="script.js"></script>
+</body></html>
